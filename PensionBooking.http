@@ -1,0 +1,53 @@
+@baseUrl = http://localhost:5000
+
+### Szobatípusok
+GET {{baseUrl}}/api/roomtypes
+
+### Szobák
+GET {{baseUrl}}/api/rooms
+
+### Vendégek
+GET {{baseUrl}}/api/guests
+
+### Szabad szobák keresése (a dátumokat igazítsd)
+GET {{baseUrl}}/api/rooms/available?checkIn=2027-06-10&checkOut=2027-06-13&guests=2
+
+### Új vendég
+POST {{baseUrl}}/api/guests
+Content-Type: application/json
+
+{
+  "name": "Teszt Elek",
+  "email": "teszt.elek@example.com",
+  "phone": "+36301234567"
+}
+
+### Új foglalás (a seedelt GuestId és RoomId értékekkel)
+POST {{baseUrl}}/api/bookings
+Content-Type: application/json
+
+{
+  "guestId": 1,
+  "roomId": 3,
+  "checkIn": "2027-06-10",
+  "checkOut": "2027-06-13",
+  "numberOfGuests": 2
+}
+
+### Foglalások lapozással és szűréssel
+GET {{baseUrl}}/api/bookings?page=1&pageSize=10&status=Pending&sortBy=checkIn
+
+### Foglalás megerősítése (cseréld a 11-et létező ID-ra)
+PATCH {{baseUrl}}/api/bookings/11/status
+Content-Type: application/json
+
+{ "status": "Confirmed" }
+
+### Értékelések
+GET {{baseUrl}}/api/reviews
+
+### Statisztikák
+GET {{baseUrl}}/api/statistics/occupancy?from=2027-01-01&to=2028-01-01
+GET {{baseUrl}}/api/statistics/revenue?from=2027-01-01&to=2028-01-01
+GET {{baseUrl}}/api/statistics/ratings
+GET {{baseUrl}}/api/statistics/top-guests
