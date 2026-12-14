@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using PensionBooking.Enums;
 
 namespace PensionBooking.Models;
