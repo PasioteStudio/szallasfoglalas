@@ -4,11 +4,11 @@
 
 ## Előfeltételek
 - .NET 10 SDK
-- Visual Studio 2026 vagy Visual Studio Code (C# Dev Kit) – opcionális
+- Visual Studio 2026 – opcionális
 
-## Indítás lépésről lépésre
+## Indítás
 
-A parancsokat a `PensionBooking` mappában futtasd.
+A parancsokat a `PensionBooking` mappában kell futtatni.
 
 ```bash
 dotnet --version
@@ -16,7 +16,7 @@ dotnet restore
 dotnet tool install --global dotnet-ef --version 10.0.0
 ```
 
-Ha a `dotnet-ef` már telepítve van, frissítsd:
+Ha a `dotnet-ef` már telepítve van:
 
 ```bash
 dotnet tool update --global dotnet-ef --version 10.0.0
@@ -29,7 +29,7 @@ dotnet ef migrations add InitialCreate
 dotnet ef database update
 ```
 
-Az alkalmazás indítása:
+Az alkalmazás elindítása:
 
 ```bash
 dotnet run --urls http://localhost:5000
@@ -37,7 +37,7 @@ dotnet run --urls http://localhost:5000
 
 Swagger: `http://localhost:5000/swagger`
 
-Az alkalmazás induláskor migrálja az adatbázist, majd létrehozza a reprezentatív kezdeti adatokat, ha az adatbázis még üres. A migrációt ettől függetlenül a fenti parancsokkal előzetesen létre kell hozni.
+Az alkalmazás elindulásakor migrálódik az adatbázist, majd létrehozódnak a kezdeti adatokat, ha az adatbázis még üres. A migrációt ettől függetlenül a fenti parancsokkal előzetesen létre kell hozni.
 
 ## Kötelező adatmodell
 - `RoomType`: szobatípus
@@ -46,10 +46,10 @@ Az alkalmazás induláskor migrálja az adatbázist, majd létrehozza a reprezen
 - `Booking`: foglalás
 - `Review`: értékelés
 
-A kapcsolatok és főbb megszorítások a `Data/PensionDbContext.cs` fájlban vannak konfigurálva. A törlés idegen kulcsoknál korlátozott (`Restrict`), hogy foglalással rendelkező vendég/szoba/szobatípus ne legyen véletlenül törölhető.
+A kapcsolatok és főbb megszorítások a `Data/PensionDbContext.cs` fájlban vannak konfigurálva. A törlés idegen kulcsoknál korlátozott (`Restrict`), hogy foglalással rendelkező vendég, szoba, szobatípus ne legyen véletlenül törölhető.
 
-## Fő végpontok
-| Módszer | Végpont | Leírás |
+## Végpontok
+| Mód | Végpont | Leírás |
 |---|---|---|
 | GET/POST | `/api/roomtypes` | Szobatípusok listázása/létrehozása |
 | GET/PUT/DELETE | `/api/roomtypes/{id}` | Szobatípus részlete/módosítás/törlés |
@@ -66,7 +66,7 @@ A kapcsolatok és főbb megszorítások a `Data/PensionDbContext.cs` fájlban va
 | GET | `/api/statistics/ratings` | Szobánkénti átlagértékelés |
 | GET | `/api/statistics/top-guests` | Legtöbbet foglaló vendégek |
 
-A listázó végpontok lapozása `page` és `pageSize` paraméterekkel történik; a foglalások szűrhetők `status`, `guestId`, `from`, `to` paraméterekkel.
+A listázó végpontok lapozása `page` és `pageSize` paraméterekkel lehetséges; a foglalások szűrhetők `status`, `guestId`, `from`, `to` paraméterekkel.
 
 ## Üzleti szabályok
 1. Csak aktív szoba foglalható.
@@ -79,7 +79,7 @@ A listázó végpontok lapozása `page` és `pageSize` paraméterekkel történi
 8. Értékelés csak CheckedOut állapotú foglalásra adható, foglalásonként legfeljebb egy.
 
 ## Tesztelés
-A `PensionBooking.http` fájl sikeres és hibás kérések kipróbálására szolgáló példákat tartalmaz. Visual Studio vagy VS Code REST Client támogatásával futtatható. A portot igazítsd a konzolban megjelenő címhez, ha nem az 5000-es porton indítod.
+A `PensionBooking.http` fájl sikeres és hibás kérések kipróbálására szolgáló példákat tartalmaz. A port induláskor 5000-es legyen.
 
 ## Git
 ```bash
