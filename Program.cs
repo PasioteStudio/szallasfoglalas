@@ -8,7 +8,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers().AddJsonOptions(o => o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
-builder.Services.AddDbContext<PensionDbContext>(o => o.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
+builder.Services.AddDbContext<PensionDbContext>(o => o.UseSqlite(builder.Configuration.GetConnectionString("PensionDbConnection")));
 builder.Services.AddScoped<BookingService>();
 builder.Services.AddScoped<StatisticsService>();
 
